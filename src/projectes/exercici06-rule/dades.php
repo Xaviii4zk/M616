@@ -11,6 +11,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => false,
             'falta' => false,
+            'pasa' => false,
             'columna' => 0
         ]
     ],
@@ -23,6 +24,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 1
         ]
     ],
@@ -35,6 +37,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 2
         ]
     ],
@@ -47,6 +50,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 3
         ]
     ],
@@ -59,6 +63,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 1
         ]
     ],
@@ -71,6 +76,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 2
         ]
     ],
@@ -83,6 +89,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 3
         ]
     ],
@@ -95,6 +102,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 1
         ]
     ],
@@ -107,6 +115,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 2
         ]
     ],
@@ -119,6 +128,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 3
         ]
     ],
@@ -131,6 +141,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 1
         ]
     ],
@@ -143,6 +154,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 2
         ]
     ],
@@ -155,6 +167,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 3
         ]
     ],
@@ -167,6 +180,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 1
         ]
     ],
@@ -179,6 +193,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 2
         ]
     ],
@@ -191,6 +206,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 3
         ]
     ],
@@ -203,6 +219,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 1
         ]
     ],
@@ -215,6 +232,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => true,
+            'pasa' => false,
             'columna' => 2
         ]
     ],
@@ -227,6 +245,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => true,
+            'pasa' => false,
             'columna' => 3
         ]
     ],
@@ -239,6 +258,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 1
         ]
     ],
@@ -251,6 +271,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 2
         ]
     ],
@@ -263,6 +284,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 3
         ]
     ],
@@ -275,6 +297,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 1
         ]
     ],
@@ -287,6 +310,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 2
         ]
     ],
@@ -299,6 +323,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 3
         ]
     ],
@@ -311,6 +336,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 1
         ]
     ],
@@ -323,6 +349,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 2
         ]
     ],
@@ -335,6 +362,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 3
         ]
     ],
@@ -347,6 +375,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 1
         ]
     ],
@@ -359,6 +388,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 2
         ]
     ],
@@ -371,6 +401,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 3
         ]
     ],
@@ -383,6 +414,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 1
         ]
     ],
@@ -395,6 +427,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 2
         ]
     ],
@@ -407,6 +440,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 3
         ]
     ],
@@ -419,6 +453,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 1
         ]
     ],
@@ -431,6 +466,7 @@ $ArrayCasillas = [
             'par' => false,
             'impar' => true,
             'falta' => false,
+            'pasa' => true,
             'columna' => 2
         ]
     ],
@@ -443,6 +479,7 @@ $ArrayCasillas = [
             'par' => true,
             'impar' => false,
             'falta' => false,
+            'pasa' => true,
             'columna' => 3
         ]
     ],
@@ -460,6 +497,18 @@ if (!isset($_SESSION['HistorialPartidas'])) {
     $_SESSION['HistorialPartidas'] = $HistorialPartidas;
 };
 
+    foreach ($ArrayCasillas as &$casilla) {
+        $docena = $casilla['ficha']['docena'];
+        $casilla['ficha']['docena1-2'] = ($docena == 1 || $docena == 2);
+        $casilla['ficha']['docena2-3'] = ($docena == 2 || $docena == 3);
+    }
 
+    foreach ($ArrayCasillas as &$casilla) {
+        $columna = $casilla['ficha']['columna'];
+        $casilla['ficha']['columna1-2'] = ($columna == 1 || $columna == 2);
+        $casilla['ficha']['columna2-3'] = ($columna == 2 || $columna == 3);
+    }
+
+    unset($casilla);
 
 ?>
