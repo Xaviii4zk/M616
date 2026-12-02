@@ -28,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'fotografia' => $fotografia
     ]);
     
-    echo '<p>El anuncio se ha creado de manera satisfactoria!</p>';
     header('Location: crear_anunci.php');
     exit;
 }

@@ -1,12 +1,15 @@
 <?php
 require_once('config.php');
 
-//Obtenim la connexió de bd
+// Obtenim la connexió de bd
 try {
     $pdo = db();
 } catch (PDOException $e){
     die('ERRORRR DE CONNEXIÓN!! AMB BASE DE DADES'.$e->getMessage());
 }
+
+$id_categoria = $_GET['categoria'] ?? '';
+
 $sql = '
     SELECT
         a.id_anuncio,
@@ -23,15 +26,45 @@ $sql = '
         ON u.id_usuario = a.id_usuario
     ORDER BY a.id_anuncio ASC
 ';
-$stmt = $pdo->query($sql);
+
+$sql2 = '
+    SELECT * FROM categorias;
+';
+
+$sql3 = '
+    SELECT
+        a.id_anuncio,
+        a.titulo,
+        a.descripcion,
+        a.precio,
+        a.fotografia,
+        c.nombre AS categoria,
+        u.nombre AS propietario
+    FROM anuncios AS a
+    JOIN categorias AS c
+        ON c.id_categoria = a.id_categoria
+    JOIN usuarios AS u
+        ON u.id_usuario = a.id_usuario
+    WHERE a.id_categoria = :id_categoria
+    ORDER BY a.id_anuncio ASC
+';
+
+$stmt2 = $pdo->query($sql2);
+
+if ($id_categoria == '') {
+    $stmt = $pdo->query($sql);
+    $anuncios = $stmt->fetchAll();
+}
+else {
+    $stmt3 = $pdo->prepare($sql3);
+    $stmt3->execute([
+        'id_categoria' => $id_categoria
+    ]);
+    $anuncios = $stmt3->fetchAll();
+}
+
+$categorias = $stmt2->fetchAll();
 ?>
-
-<?php
-// uso el metodo fetchAll para convertir este objeto
-$anuncios = $stmt->fetchAll();
-?>
-
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -44,6 +77,20 @@ $anuncios = $stmt->fetchAll();
 <body>
     <h1>Benvingut als millors anuncis de cara a l'hivern!</h1>
     <?php $contador = 1; ?>
+    <form method="GET" class="filtres">
+        <h3>Quina categoria vols buscar?</h3>
+
+        <select name="categoria" onchange="this.form.submit()">
+            <option value="">Selecciona un valor</option>
+
+            <?php foreach ($categorias as $categoria): ?>
+                <option value="<?= $categoria['id_categoria'] ?>"
+                    <?= $id_categoria == $categoria['id_categoria'] ? 'selected' : '' ?>>
+                    <?= $categoria['nombre'] ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </form>
   <?php foreach ($anuncios as $anunci): ?>
     <article>
         <h2><?= $contador ?></h2>
@@ -62,6 +109,16 @@ $anuncios = $stmt->fetchAll();
         Fotografia:
         <img src="<?= $anunci['fotografia'] ?>" alt="<?= $anunci['titulo'] ?>" width="200">
     </p>
+    <a href="fitxa.php?id=<?= $anunci['id_anuncio'] ?>">
+        Consultar anunci
+    </a>
+    <form action="eliminar.php" method="POST" onsubmit="return confirm('Segur que vols eliminar aquest anunci?')">
+        <input type="hidden" name="id" value="<?= $anunci['id_anuncio'] ?>">
+
+        <button type="submit" class="boto eliminar">
+            Eliminar anunci
+        </button>
+    </form>
     </article>
         <?php $contador++; ?>
     <hr>
