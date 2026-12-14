@@ -61,7 +61,7 @@ if (isset($_GET['id'])) {
             'id' => $id
         ]);
 
-        header('Location: fitxa.php?id='.$id);
+        header('Location: index.php');
         exit;
     }
 ?>

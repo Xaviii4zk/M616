@@ -81,7 +81,7 @@ $categorias = $stmt2->fetchAll();
         <h3>Quina categoria vols buscar?</h3>
 
         <select name="categoria" onchange="this.form.submit()">
-            <option value="">Selecciona un valor</option>
+            <option value="">Todos los productos</option>
 
             <?php foreach ($categorias as $categoria): ?>
                 <option value="<?= $categoria['id_categoria'] ?>"
