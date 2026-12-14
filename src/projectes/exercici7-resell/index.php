@@ -64,6 +64,8 @@ else {
 }
 
 $categorias = $stmt2->fetchAll();
+$editar = "";
+$eliminar = "";
 ?>
 
 <!DOCTYPE html>
@@ -72,11 +74,13 @@ $categorias = $stmt2->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anuncios</title>
-    <link rel= "stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
     <h1>Benvingut als millors anuncis de cara a l'hivern!</h1>
+
     <?php $contador = 1; ?>
+
     <form method="GET" class="filtres">
         <h3>Quina categoria vols buscar?</h3>
 
@@ -91,37 +95,54 @@ $categorias = $stmt2->fetchAll();
             <?php endforeach; ?>
         </select>
     </form>
-  <?php foreach ($anuncios as $anunci): ?>
-    <article>
-        <h2><?= $contador ?></h2>
-     <p>
-       <?= $anunci['titulo'] ?>
-     </p>
-     <p>
-       Descripcio:
-       <?= $anunci['descripcion'] ?>
-     </p>
-     <p>
-        Preu:
-       <?= $anunci['precio'] ?> €
-     </p>
-     <p>
-        Fotografia:
-        <img src="<?= $anunci['fotografia'] ?>" alt="<?= $anunci['titulo'] ?>" width="200">
-    </p>
-    <a href="fitxa.php?id=<?= $anunci['id_anuncio'] ?>">
-        Consultar anunci
-    </a>
-    <form action="eliminar.php" method="POST" onsubmit="return confirm('Segur que vols eliminar aquest anunci?')">
-        <input type="hidden" name="id" value="<?= $anunci['id_anuncio'] ?>">
 
-        <button type="submit" class="boto eliminar">
-            Eliminar anunci
-        </button>
-    </form>
-    </article>
+    <?php foreach ($anuncios as $anunci): ?>
+
+        <?php
+        if (isset($_SESSION['usuari_rol']) && $_SESSION['usuari_rol'] === 'usuario') {
+            $editar = "";
+            $eliminar = "";
+        } if (isset($_SESSION['usuari_rol']) && $_SESSION['usuari_rol'] === 'admin') {
+            $editar = "<a href='fitxa.php?id=" . $anunci['id_anuncio'] . "'>Consultar anunci</a>";
+            $eliminar = '<button type="submit" class="boto eliminar">Eliminar anunci</button>';
+        }
+        ?>
+
+        <article>
+            <h2><?= $contador ?></h2>
+
+            <p>
+                <?= $anunci['titulo'] ?>
+            </p>
+
+            <p>
+                Descripcio:
+                <?= $anunci['descripcion'] ?>
+            </p>
+
+            <p>
+                Preu:
+                <?= $anunci['precio'] ?> €
+            </p>
+
+            <p>
+                Fotografia:
+                <img src="<?= $anunci['fotografia'] ?>" alt="<?= $anunci['titulo'] ?>" width="200">
+            </p>
+
+            <?php echo $editar ?>
+
+            <form action="eliminar.php" method="POST" onsubmit="return confirm('Segur que vols eliminar aquest anunci?')">
+                <input type="hidden" name="id" value="<?= $anunci['id_anuncio'] ?>">
+
+                <?php echo $eliminar ?>
+            </form>
+        </article>
+
         <?php $contador++; ?>
-    <hr>
-  <?php endforeach; ?>
+        <hr>
+
+    <?php endforeach; ?>
+
 </body>
 </html>
